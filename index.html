@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+      font-size: 4rem;
+      color: #fff;
+      text-shadow: 0 0 20px rgba(255,255,255,0.8), 0 0 40px rgba(255,255,255,0.5), 2px 2px 5px rgba(0,0,0,0.3);
+      display: none;
+      z-index: 10;
+      animation: bounceIn 1s ease, glow 2s ease-in-out infinite alternate;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0); opacity: 0; }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 20px rgba(255,255,255,0.8), 0 0 40px rgba(255,255,255,0.5), 2px 2px 5px rgba(0,0,0,0.3); }
+      to { text-shadow: 0 0 30px rgba(255,255,255,1), 0 0 60px rgba(255,255,255,0.8), 2px 2px 5px rgba(0,0,0,0.3); }
+    }
+
+    /* 🎁 Gift Box Button */
+    #giftBox {
+      width: 150px;
+      height: 150px;
+      background: linear-gradient(145deg, #ff6f91, #ff4d7a);
+      position: relative;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3), 0 0 20px rgba(255,111,145,0.5);
+      animation: floatGift 3s ease-in-out infinite;
+    }
+
+    @keyframes floatGift {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    #giftBox:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 15px 50px rgba(0,0,0,0.4), 0 0 30px rgba(255,111,145,0.8);
+    }
+
+    #giftBox::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 25px;
+      height: 150px;
+      background: linear-gradient(180deg, #fff, #f0f0f0);
+      border-radius: 5px;
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    #giftBox::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+      width: 150px;
+      height: 25px;
+      background: linear-gradient(90deg, #fff, #f0f0f0);
+      border-radius: 5px;
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    /* 🎀 Ribbon Bow */
+    .bow {
+      width: 50px;
+      height: 50px;
+      background: #fff;
+      border-radius: 50%;
+      position: absolute;
+      top: -25px;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    /* Pop animation */
+    .pop {
+      animation: popOpen 0.5s forwards;
+    }
+
+    @keyframes popOpen {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(0); opacity: 0; }
+    }
+
+    /* Balloons */
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 50px;
+      height: 70px;
+      border-radius: 50% 50% 45% 45%;
+      animation: floatUp 6s linear forwards;
+    }
+
+    .balloon::after {
+      content: "";
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      width: 2px;
+      height: 20px;
+      background: #555;
+      transform: translateX(-50%);
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-120vh) scale(1.2); opacity: 0; }
+    }
+
+    /* Glitter */
+    .glitter {
+      position: absolute;
+      top: -10px;
+      width: 8px;
+      height: 8px;
+      background: gold;
+      border-radius: 50%;
+      opacity: 0.9;
+      animation: fall 5s linear forwards;
+      box-shadow: 0 0 10px rgba(255,215,0,0.8), 0 0 20px rgba(255,215,0,0.5);
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Confetti */
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      top: -10px;
+      animation: confettiFall 4s linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* Stars */
+    .star {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 2s ease-in-out infinite;
+      box-shadow: 0 0 10px rgba(255,255,255,0.8);
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.5); }
+    }
+
+    /* Click me prompt */
+    .prompt {
+      position: absolute;
+      bottom: 100px;
+      color: white;
+      font-size: 1.2rem;
+      animation: pulse 2s ease-in-out infinite;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.6; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.05); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background Stars -->
+  <script>
+    for(let i = 0; i < 50; i++) {
+      let star = document.createElement("div");
+      star.className = "star";
+      star.style.left = Math.random() * 100 + "vw";
+      star.style.top = Math.random() * 100 + "vh";
+      star.style.animationDelay = Math.random() * 2 + "s";
+      document.body.appendChild(star);
+    }
+  </script>
+
+  <!-- 🎁 Gift Box -->
+  <div id="giftBox">
+    <div class="bow"></div>
+  </div>
+
+  <div class="prompt">✨ Click the gift! ✨</div>
+
+  <h1 id="msg">🎉 Happy Birthday! 🎉<br><span style="font-size: 0.6em;">Wishing you an amazing year ahead!</span></h1>
+
+  <script>
+    const giftBox = document.getElementById("giftBox");
+    const msg = document.getElementById("msg");
+    const prompt = document.querySelector(".prompt");
+
+    giftBox.addEventListener("click", () => {
+      giftBox.classList.add("pop");
+      prompt.style.display = "none";
+
+      setTimeout(() => {
+        giftBox.style.display = "none";
+        msg.style.display = "block";
+
+        // Balloons
+        for (let i = 0; i < 40; i++) {
+          let balloon = document.createElement("div");
+          balloon.className = "balloon";
+          balloon.style.left = Math.random() * 100 + "vw";
+          balloon.style.background = `hsl(${Math.random() * 360}, 80%, 65%)`;
+          balloon.style.animationDuration = 4 + Math.random() * 3 + "s";
+          balloon.style.animationDelay = Math.random() * 0.5 + "s";
+          document.body.appendChild(balloon);
+
+          setTimeout(() => balloon.remove(), 8000);
+        }
+
+        // Confetti
+        for (let i = 0; i < 150; i++) {
+          let confetti = document.createElement("div");
+          confetti.className = "confetti";
+          confetti.style.left = Math.random() * 100 + "vw";
+          confetti.style.background = `hsl(${Math.random() * 360}, 90%, 60%)`;
+          confetti.style.animationDuration = 3 + Math.random() * 2 + "s";
+          confetti.style.animationDelay = Math.random() * 0.3 + "s";
+          confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+          document.body.appendChild(confetti);
+
+          setTimeout(() => confetti.remove(), 6000);
+        }
+
+        // Glitter
+        for (let i = 0; i < 120; i++) {
+          let glitter = document.createElement("div");
+          glitter.className = "glitter";
+          glitter.style.left = Math.random() * 100 + "vw";
+          glitter.style.background = ["gold", "silver", "#ffeb3b", "#ffffff"][Math.floor(Math.random() * 4)];
+          glitter.style.animationDuration = 4 + Math.random() * 3 + "s";
+          glitter.style.animationDelay = Math.random() * 0.5 + "s";
+          document.body.appendChild(glitter);
+
+          setTimeout(() => glitter.remove(), 8000);
+        }
+      }, 500);
+    });
+  </script>
+</body>
+</html>
